@@ -27,15 +27,24 @@ export function Typewriter({
   const [displayText, setDisplayText] = useState("")
   const [phase, setPhase] = useState<"delay" | "typing" | "pause" | "deleting">("delay")
   const [cursorVisible, setCursorVisible] = useState(true)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!mounted) return
+
     const cursorBlink = setInterval(() => {
       setCursorVisible((prev) => !prev)
     }, 500)
     return () => clearInterval(cursorBlink)
-  }, [])
+  }, [mounted])
 
   useEffect(() => {
+    if (!mounted) return
+
     let timer: NodeJS.Timeout
 
     switch (phase) {
@@ -65,7 +74,11 @@ export function Typewriter({
     }
 
     return () => clearTimeout(timer)
-  }, [phase, displayText, delay, speed, deleteSpeed, pauseBeforeDelete, pauseBeforeType, text])
+  }, [mounted, phase, displayText, delay, speed, deleteSpeed, pauseBeforeDelete, pauseBeforeType, text])
+
+  if (!mounted) {
+    return <span className={className} style={style}>{text}</span>
+  }
 
   return (
     <span className={className} style={style}>

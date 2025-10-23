@@ -4,7 +4,12 @@ import type React from "react"
 
 import { useState, useEffect } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
-import Spline from '@splinetool/react-spline/next';
+import dynamic from "next/dynamic"
+
+const Spline = dynamic(() => import("@/components/spline-wrapper"), {
+  ssr: false,
+  loading: () => <div className="w-full h-full bg-transparent" />,
+})
 
 
 
@@ -351,69 +356,98 @@ const formData = {
         <section id="about" className="py-20 bg-gray-900">
           <div className="max-w-6xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">About Me</h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8"></div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
+                About <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Me</span>
+              </h2>
+              <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto"></div>
             </motion.div>
+
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
+                transition={{ duration: 0.5 }}
                 viewport={{ once: true }}
+                className="space-y-6"
               >
-                <p className="text-lg text-gray-300 leading-relaxed mb-6">
+                <p className="text-lg text-gray-300 leading-relaxed">
                   I'm a passionate full-stack developer currently pursuing B.Tech in Information Technology at Rajiv
                   Gandhi Institute of Petroleum Technology. With hands-on experience in the MERN stack, I specialize in
                   building scalable web applications and solving complex problems.
                 </p>
-                <p className="text-lg text-gray-300 leading-relaxed mb-8">
+                <p className="text-lg text-gray-300 leading-relaxed">
                   I have successfully completed internships and freelance projects, optimizing system performance by 30%
                   and delivering user-friendly applications. I'm also an active problem solver with 200+ DSA questions
                   solved on various platforms.
                 </p>
-                <div className="space-y-4">
+
+                <div className="pt-4">
                   <h3 className="text-xl font-semibold text-white mb-4">Education</h3>
-                  {education.map((edu, index) => (
-                    <div key={index} className="border-l-2 border-blue-400 pl-4">
-                      <h4 className="font-semibold text-blue-300">{edu.degree}</h4>
-                      <p className="text-gray-300">{edu.institution}</p>
-                      <p className="text-gray-400 text-sm">
-                        {edu.cgpa} | {edu.year}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: true }}
-                className="relative"
-              >
-                <div className="w-full h-96 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="w-32 h-32 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full mx-auto mb-4 flex items-center justify-center">
-                      <span className="text-4xl">👨‍💻</span>
-                    </div>
-                    <p className="text-gray-400">Full Stack Developer</p>
-                    <p className="text-gray-500 text-sm mt-2">MERN Stack Specialist</p>
+                  <div className="space-y-4">
+                    {education.map((edu, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, delay: index * 0.1 }}
+                        viewport={{ once: true }}
+                        className="border-l-2 border-blue-400 pl-4 hover:border-blue-300 transition-colors"
+                      >
+                        <h4 className="font-semibold text-blue-300">{edu.degree}</h4>
+                        <p className="text-gray-300 text-sm">{edu.institution}</p>
+                        <p className="text-gray-400 text-sm">{edu.cgpa} | {edu.year}</p>
+                      </motion.div>
+                    ))}
                   </div>
                 </div>
-                <div className="mt-8 space-y-4">
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="space-y-6"
+              >
+                <div className="bg-gray-800/50 p-8 rounded-lg border border-gray-700">
+                  <div className="w-32 h-32 mx-auto mb-6 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full flex items-center justify-center">
+                    <span className="text-5xl">👨‍💻</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-white text-center mb-2">Full Stack Developer</h3>
+                  <p className="text-gray-400 text-center mb-4">MERN Stack Specialist</p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {["React", "Node.js", "MongoDB", "Express"].map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 bg-blue-500/10 text-blue-300 text-sm rounded border border-blue-500/30"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-3">
                   <h3 className="text-xl font-semibold text-white">Key Achievements</h3>
                   {achievements.map((achievement, index) => (
-                    <div key={index} className="bg-gray-800/50 p-4 rounded-lg">
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: index * 0.1 }}
+                      viewport={{ once: true }}
+                      className="bg-gray-800/50 p-4 rounded-lg border border-gray-700 hover:border-blue-500/50 transition-colors"
+                    >
                       <h4 className="font-semibold text-blue-300">{achievement.title}</h4>
-                      <p className="text-gray-300 text-sm">{achievement.description}</p>
-                      <p className="text-gray-400 text-xs">{achievement.year}</p>
-                    </div>
+                      <p className="text-gray-300 text-sm mt-1">{achievement.description}</p>
+                      <span className="text-gray-400 text-xs">{achievement.year}</span>
+                    </motion.div>
                   ))}
                 </div>
               </motion.div>
@@ -424,49 +458,63 @@ const formData = {
         <section id="experience" className="py-20 bg-black">
           <div className="max-w-6xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">Experience</h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8"></div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
+                Professional <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Journey</span>
+              </h2>
+              <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto" />
             </motion.div>
-            <div className="space-y-8">
+
+            <div className="relative space-y-12">
+              {/* Simple vertical line for timeline */}
+              <div className="hidden md:block absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-400 to-purple-400" />
+
               {experiences.map((exp, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 50 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.2 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
+                  className="relative md:pl-20"
                 >
-                  <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700 hover:border-blue-500/50 transition-all duration-300">
+                  {/* Timeline dot */}
+                  <div className="hidden md:block absolute left-[1.875rem] top-6 w-2 h-2 rounded-full bg-blue-400" />
+
+                  <Card className="bg-gray-900/80 border-gray-700/50 hover:border-blue-500/50 transition-colors duration-300">
                     <CardHeader>
-                      <div className="flex flex-col md:flex-row md:justify-between md:items-start">
-                        <div>
-                          <CardTitle className="text-white text-xl">{exp.title}</CardTitle>
-                          <CardDescription className="text-blue-300 text-lg">{exp.company}</CardDescription>
-                        </div>
-                        <div className="text-right mt-2 md:mt-0">
-                          <p className="text-gray-400">{exp.duration}</p>
-                          <p className="text-gray-500 text-sm">{exp.location}</p>
-                        </div>
+                      <CardTitle className="text-white text-xl">
+                        {exp.title}
+                      </CardTitle>
+                      <CardDescription className="text-blue-400 font-semibold">
+                        {exp.company}
+                      </CardDescription>
+                      <div className="flex flex-wrap items-center gap-3 text-gray-400 text-sm mt-2">
+                        <span className="px-3 py-1 bg-blue-500/10 rounded-full">{exp.duration}</span>
+                        <span className="px-3 py-1 bg-purple-500/10 rounded-full">{exp.location}</span>
                       </div>
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-2 mb-4">
                         {exp.description.map((item, i) => (
-                          <li key={i} className="text-gray-300 flex items-start">
-                            <span className="text-blue-400 mr-2">•</span>
-                            {item}
+                          <li key={i} className="text-gray-300 flex items-start gap-2">
+                            <span className="text-blue-400 mt-1">▹</span>
+                            <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                       <div className="flex flex-wrap gap-2">
                         {exp.tech.map((tech) => (
-                          <Badge key={tech} variant="outline" className="text-xs border-gray-600 text-gray-300">
+                          <Badge
+                            key={tech}
+                            variant="outline"
+                            className="text-xs border-blue-500/30 bg-blue-500/5 text-blue-300"
+                          >
                             {tech}
                           </Badge>
                         ))}
@@ -482,22 +530,22 @@ const formData = {
         <section id="projects" className="py-20 bg-gray-900">
           <div className="max-w-6xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">Featured Projects</h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8"></div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">Featured Projects</h2>
+              <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto"></div>
             </motion.div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {projects.map((project, index) => (
                 <motion.div
                   key={project.title}
-                  initial={{ opacity: 0, y: 50 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.2 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
                   <Card className="bg-gray-800/50 backdrop-blur-sm border-gray-700 hover:border-blue-500/50 transition-all duration-300 group h-full">
@@ -551,22 +599,22 @@ const formData = {
         <section id="skills" className="py-20 bg-black">
           <div className="max-w-6xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">Technical Skills</h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8"></div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">Technical Skills</h2>
+              <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto"></div>
             </motion.div>
             <div className="grid md:grid-cols-3 gap-8">
               {Object.entries(skills).map(([category, skillList], categoryIndex) => (
                 <motion.div
                   key={category}
-                  initial={{ opacity: 0, y: 50 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: categoryIndex * 0.2 }}
+                  transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
                   viewport={{ once: true }}
                 >
                   <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
@@ -584,7 +632,7 @@ const formData = {
                             <motion.div
                               initial={{ width: 0 }}
                               whileInView={{ width: `${skill.level}%` }}
-                              transition={{ duration: 1, delay: index * 0.1 }}
+                              transition={{ duration: 0.6, delay: index * 0.05 }}
                               viewport={{ once: true }}
                               className="bg-gradient-to-r from-blue-400 to-purple-400 h-2 rounded-full"
                             />
@@ -602,21 +650,21 @@ const formData = {
         <section id="contact" className="py-20 bg-gray-900">
           <div className="max-w-4xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">Get In Touch</h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8"></div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">Get In Touch</h2>
+              <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-6"></div>
               <p className="text-xl text-gray-300">Ready to collaborate? Let's build something amazing together!</p>
             </motion.div>
             <div className="grid md:grid-cols-2 gap-12">
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
                 viewport={{ once: true }}
               >
                 <Card className="bg-gray-800/50 backdrop-blur-sm border-gray-700">
@@ -656,9 +704,9 @@ const formData = {
                 </Card>
               </motion.div>
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
                 viewport={{ once: true }}
                 className="space-y-8"
               >

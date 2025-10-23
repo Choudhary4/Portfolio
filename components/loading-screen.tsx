@@ -61,19 +61,19 @@ export function LoadingScreen({ onLoadingComplete }: LoadingScreenProps) {
       }
     }
 
-    if (typeof window !== "undefined") {
-  const newParticles = Array.from({ length: 20 }).map(() => ({
-    x: Math.random() * window.innerWidth,
-    y: Math.random() * window.innerHeight,
-    delay: Math.random() * 2,
-    duration: Math.random() * 3 + 2,
-  }))
-  setParticles(newParticles)
-}
-
     const timer = setTimeout(updateProgress, 500)
     return () => clearTimeout(timer)
   }, [onLoadingComplete])
+
+  useEffect(() => {
+    const newParticles = Array.from({ length: 20 }).map(() => ({
+      x: Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1000),
+      y: Math.random() * (typeof window !== "undefined" ? window.innerHeight : 1000),
+      delay: Math.random() * 2,
+      duration: Math.random() * 3 + 2,
+    }))
+    setParticles(newParticles)
+  }, [])
 
   return (
     <AnimatePresence>
